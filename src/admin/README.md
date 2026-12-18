@@ -73,6 +73,8 @@ keine Entwicklerin nötig.
      der Seite unveränderlich, damit geteilte Links auch nach einer Titeländerung gehen.
    - **Datum & Uhrzeit** — wie bei den Updates
    - **Titel** — Pflicht
+   - **Kurzbeschreibung** — optional, ein bis zwei Sätze; steht unter dem Titel (Startseite,
+     Übersicht, Artikelseite) und ist der Vorschautext beim Teilen. Leer = keine Beschreibung
    - **Reading Time (Minuten)** — Pflicht, nur die Zahl; auf der Seite steht dann
      „Reading Time 5 minutes"
    - **Text** — mit derselben Formatierungsleiste wie bei den Updates
@@ -80,8 +82,9 @@ keine Entwicklerin nötig.
 
 Auf der Startseite erscheinen zwischen „The Last Druid" und „Updates" die **drei neuesten**
 Einträge, der neueste hervorgehoben. Gibt es mehr als drei, erscheint „See all" mit der
-Übersicht aller Einträge. Jeder Titel führt auf die eigene Seite des Eintrags — deren
-Adresse kannst du einfach aus dem Browser kopieren und teilen. Wird ein Eintrag gelöscht,
+Übersicht aller Einträge. Jeder Titel führt auf die eigene Seite des Eintrags — dort
+gibt es unter dem Text einen Button „Share article" (am Handy) bzw. „Copy link" (am
+Computer) und darunter „More Behind the Pages" mit bis zu drei weiteren Einträgen. Wird ein Eintrag gelöscht,
 zeigt sein alter Link eine „Page not found"-Seite mit Verweis auf die Übersicht.
 
 ## Einmalige Einrichtung (durch dich)
@@ -118,7 +121,7 @@ zeigt sein alter Link eine „Page not found"-Seite mit Verweis auf die Übersic
 ```json
 {
   "articles": [
-    { "id": "k3f9a2", "date": "2026-09-25T14:30:00+02:00", "title": "Why chapter nine hates me", "reading_time": 5, "body": "<p>Text …</p>" }
+    { "id": "k3f9a2", "date": "2026-09-25T14:30:00+02:00", "title": "Why chapter nine hates me", "description": "Optional, one or two sentences.", "reading_time": 5, "body": "<p>Text …</p>" }
   ]
 }
 ```

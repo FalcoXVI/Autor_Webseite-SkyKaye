@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sky Kaye — Fantasy Author</title>
-<meta name="description" content="Fantasy author Sky Kaye: The Last Druid, I'd Hate To Love You and Know My Name. Complicated people, considerably more complicated lives.">
-<meta property="og:title" content="Sky Kaye — Fantasy Author">
-<meta property="og:description" content="Fantasy author Sky Kaye: The Last Druid, I'd Hate To Love You and Know My Name. Complicated people, considerably more complicated lives.">
+<title>Sky Kaye — Author &amp; Storyteller</title>
+<meta name="description" content="Author &amp; storyteller Sky Kaye: The Last Druid, I'd Hate To Love You and Know My Name. Complicated people, considerably more complicated lives.">
+<meta property="og:title" content="Sky Kaye — Author &amp; Storyteller">
+<meta property="og:description" content="Author &amp; storyteller Sky Kaye: The Last Druid, I'd Hate To Love You and Know My Name. Complicated people, considerably more complicated lives.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/sky-kaye-logo.jpeg">
 <link rel="stylesheet" href="assets/css/industry.css">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/css/rich-text.css">
 <link rel="stylesheet" href="assets/css/behind-the-pages.css">
 <link rel="stylesheet" href="assets/css/contact.css">
+<link rel="stylesheet" href="assets/css/instagram.css">
 <style>
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--color-bg); color: var(--color-text); }
@@ -35,9 +36,11 @@ a:hover { color: var(--color-accent-800); }
 .x11:hover{color:var(--color-accent-300) !important}
 .x12:hover{color:var(--color-accent-300) !important}
 .x13:hover{color:var(--color-accent-300) !important}
-.x14:hover{color:var(--color-accent-300) !important}
 .x15:hover{color:var(--color-accent-300) !important}
 .x16:hover{color:var(--color-accent-300) !important}
+.x17:hover{color:var(--color-accent-300) !important;border-color:var(--color-accent-300) !important}
+/* .btn sets display, which would otherwise override the hidden attribute. */
+[data-latest][hidden] { display: none !important; }
 [data-reveal].pre { opacity: 0; transform: translateY(18px); }
 [data-reveal].in { opacity: 1; transform: none; transition: opacity 700ms cubic-bezier(.2,.7,.3,1), transform 700ms cubic-bezier(.2,.7,.3,1); }
 </style>
@@ -61,13 +64,13 @@ a:hover { color: var(--color-accent-800); }
     <span style="font-family:var(--font-heading);font-weight:600;font-size:17px;letter-spacing:0.18em;text-transform:uppercase">Sky Kaye</span>
   </a>
   <nav style="display:flex;gap:26px;font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:0.14em;text-transform:uppercase">
-    <a class="x14" href="#welcome" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">Welcome</a>
     <a class="x1" href="#stories" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">My stories</a>
     <a class="x2" href="#featured" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">The Last Druid</a>
     <a class="x15" href="#behind-the-pages" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">Behind the pages</a>
     <a class="x3" href="#updates" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">Updates</a>
     <a class="x16" href="#contact" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">Contact</a>
     <a class="x4" href="#about" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">About me</a>
+    <a class="nav-instagram" href="https://www.instagram.com/writtenbyskyk" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
   </nav>
 </header>
 
@@ -76,7 +79,7 @@ a:hover { color: var(--color-accent-800); }
   <div style="display:flex;flex-direction:column;align-items:center;gap:34px;max-width:1000px">
     <img src="assets/img/sky-kaye-logo.jpeg" alt="Sky Kaye emblem" style="width:150px;height:150px;border-radius:50%;mix-blend-mode:screen">
     <div style="display:flex;flex-direction:column;align-items:center;gap:16px">
-      <span style="font-family:var(--font-heading);font-weight:600;font-size:12px;letter-spacing:0.42em;text-transform:uppercase;color:var(--color-accent-300)">Fantasy author</span>
+      <span style="font-family:var(--font-heading);font-weight:600;font-size:12px;letter-spacing:0.42em;text-transform:uppercase;color:var(--color-accent-300)">Author &amp; Storyteller</span>
       <h1 style="margin:0;font-size:clamp(64px,13vw,196px);line-height:0.86;letter-spacing:0.04em;text-transform:uppercase;color:var(--color-bg)">Sky Kaye</h1>
       <div style="width:200px;height:1px;background:color-mix(in srgb, #f2f2f3 40%, transparent)"></div>
       <p style="margin:0;font-size:15px;letter-spacing:0.08em;color:color-mix(in srgb, #f2f2f3 66%, transparent)">Complicated people. Considerably more complicated lives.</p>
@@ -85,6 +88,7 @@ a:hover { color: var(--color-accent-800); }
       <a class="btn btn-primary blueprint x5" href="#stories" style="padding:14px 26px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-accent-900);background:var(--color-accent-300);border-color:var(--color-accent-300)"><i class="corner tl" style="color:color-mix(in srgb, #f2f2f3 60%, transparent)"></i><i class="corner tr" style="color:color-mix(in srgb, #f2f2f3 60%, transparent)"></i><i class="corner bl" style="color:color-mix(in srgb, #f2f2f3 60%, transparent)"></i><i class="corner br" style="color:color-mix(in srgb, #f2f2f3 60%, transparent)"></i>Explore my stories</a>
       <a class="btn x6" href="#about" style="padding:14px 26px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-bg);border-color:color-mix(in srgb, #f2f2f3 34%, transparent)">About the author</a>
     </div>
+    <a class="hero-instagram" href="https://www.instagram.com/writtenbyskyk" target="_blank" rel="noopener" aria-label="writtenbyskyk on Instagram (opens in a new tab)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg><span>writtenbyskyk</span></a>
   </div>
 </section>
 
@@ -170,6 +174,7 @@ a:hover { color: var(--color-accent-800); }
       <p style="margin:0;font-size:15px;line-height:1.8;color:color-mix(in srgb, #f2f2f3 72%, transparent);max-width:58ch;text-wrap:pretty">Two months after vampires seized control of Sekari, Zane Voss is believed to be one of the last of his kind. Haunted by everything the war took from him, he wants little more than to survive the world it left behind.</p>
       <p style="margin:0;font-size:15px;line-height:1.8;color:color-mix(in srgb, #f2f2f3 72%, transparent);max-width:58ch;text-wrap:pretty">But when the past refuses to stay buried, Zane is pulled into a fight that will force him to decide how much he's willing to lose for a world that has already taken almost everything.</p>
       <a class="btn btn-primary x10" href="the-last-druid.html" style="align-self:flex-start;padding:15px 28px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-accent-900);background:var(--color-accent-300);border-color:var(--color-accent-300)">Discover The Last Druid &rarr;</a>
+      <a class="x17" href="reading-sample.html" style="align-self:flex-start;margin-top:-8px;font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, #f2f2f3 34%, transparent);padding-bottom:4px">Read Chapter One &rarr;</a>
     </div>
     <figure data-reveal style="margin:0">
       <div class="blueprint" style="position:relative;padding:14px;border-color:color-mix(in srgb, #f2f2f3 28%, transparent)">
@@ -203,6 +208,18 @@ a:hover { color: var(--color-accent-800); }
   </div>
 </section>
 
+<section id="between-updates" style="padding:110px 40px 0">
+  <div data-reveal class="blueprint ig-invite" style="width:min(1000px,100%);margin:0 auto">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <div class="ig-invite__text">
+      <span class="ig-invite__kicker">Between updates</span>
+      <h2 class="ig-invite__title">Come say hi on Instagram</h2>
+      <p class="ig-invite__lede">Updates here take a little while. On Instagram I share everything in between — snippets, sneak peeks, and the occasional writing struggle as it happens.</p>
+    </div>
+    <a class="btn btn-primary ig-invite__button" href="https://www.instagram.com/writtenbyskyk" target="_blank" rel="noopener" aria-label="Follow writtenbyskyk on Instagram (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>Follow @writtenbyskyk</a>
+  </div>
+</section>
+
 <section id="updates" style="padding:130px 40px;scroll-margin-top:70px">
   <div style="width:min(1000px,100%);margin:0 auto">
     <div data-reveal style="display:flex;align-items:baseline;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--color-divider);margin-bottom:46px">
@@ -227,7 +244,10 @@ a:hover { color: var(--color-accent-800); }
         <div data-latest="body" class="rich-text" style="font-size:17px;line-height:1.7"><p>The first update will land here soon — check back shortly.</p></div>
       </article>
     </div>
-    <a data-reveal class="btn btn-secondary" href="updates.html" style="margin-top:26px;padding:14px 24px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase">See all updates &rarr;</a>
+    <div data-reveal style="display:flex;flex-wrap:wrap;gap:14px;margin-top:26px">
+      <a data-latest="previous" class="btn btn-ghost" href="updates.html" hidden style="padding:14px 24px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase">&darr; Previous update</a>
+      <a class="btn btn-secondary" href="updates.html" style="padding:14px 24px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase">See all updates &rarr;</a>
+    </div>
   </div>
 </section>
 
@@ -369,6 +389,11 @@ a:hover { color: var(--color-accent-800); }
     if (peek) {
       set('[data-peek="date"]', SkyFeed.formatDate(peek.date));
       set('[data-peek="teaser"]', (peek.title || SkyRichText.firstLine(peek.body)).slice(0, 74));
+      var previousEl = document.querySelector('[data-latest="previous"]');
+      if (previousEl) {
+        previousEl.href = 'updates.html#' + SkyFeed.anchorOf(peek);
+        previousEl.hidden = false;
+      }
     }
   }
 })();
@@ -379,27 +404,15 @@ a:hover { color: var(--color-accent-800); }
 (function () {
   if (!window.SkyArticles) return;
   var SHOWN = 3;
-  var esc = SkyRichText.escape;
 
   SkyArticles.load()
     .then(function (entries) { if (entries.length) render(entries); })
     .catch(function () {});
 
-  function item(entry, newest) {
-    return '<li class="btp-item' + (newest ? ' btp-item--newest blueprint' : '') + '">' +
-      (newest ? '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>' : '') +
-      '<a class="btp-link" href="' + esc(SkyArticles.urlOf(entry)) + '">' +
-      (newest ? '<span class="tag tag-accent btp-badge">Newest</span>' : '') +
-      '<span class="btp-title">' + esc(entry.title) + '</span>' +
-      '<span class="btp-meta"><span class="btp-date">' + esc(SkyFeed.formatDate(entry.date)) + '</span>' +
-      '<span>Reading Time ' + SkyArticles.minutesLabel(entry.readingTime) + '</span></span>' +
-      '</a></li>';
-  }
-
   function render(entries) {
     var list = document.querySelector('[data-btp="list"]');
     if (!list) return;
-    list.innerHTML = entries.slice(0, SHOWN).map(function (e, i) { return item(e, i === 0); }).join('');
+    list.innerHTML = entries.slice(0, SHOWN).map(function (e, i) { return SkyArticles.listItemHtml(e, i === 0); }).join('');
     var more = document.querySelector('[data-btp="more"]');
     if (more) more.hidden = entries.length <= SHOWN;
   }

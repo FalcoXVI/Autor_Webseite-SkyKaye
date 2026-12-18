@@ -48,5 +48,15 @@
       });
   }
 
-  window.SkyFeed = { load: load, formatDate: formatDate };
+  /**
+   * Fragment id of a feed entry, derived from its timestamp so links to it stay
+   * valid when entries are added, e.g. "update-202609040400".
+   * @param {{date: string}} item
+   * @returns {string}
+   */
+  function anchorOf(item) {
+    return 'update-' + String(item.date || '').replace(/\D/g, '').slice(0, 14);
+  }
+
+  window.SkyFeed = { load: load, formatDate: formatDate, anchorOf: anchorOf };
 })();

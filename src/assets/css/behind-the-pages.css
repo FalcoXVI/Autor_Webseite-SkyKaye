@@ -27,6 +27,10 @@
   display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: flex-end;
   font-size: 13px; color: color-mix(in srgb, var(--color-text) 60%, transparent);
 }
+.btp-desc {
+  grid-column: 1 / -1; font-size: 15px; line-height: 1.6; text-wrap: pretty;
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+}
 .btp-date { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--color-accent-700); }
 
 .btp-empty { padding: 22px 26px; }
@@ -51,12 +55,16 @@
   color: var(--color-text); text-decoration: none;
 }
 .btp-table-title:hover, .btp-table-title:focus-visible { color: var(--color-accent-700); }
+.btp-table-desc {
+  margin: 8px 0 0; max-width: 60ch; font-size: 15px; line-height: 1.6; text-wrap: pretty;
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+}
 .btp-table-empty { font-size: 16px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
 
 @media (max-width: 720px) {
   .btp-link { grid-template-columns: minmax(0, 1fr); padding: 14px 18px; }
   .btp-item--newest .btp-link { padding: 20px 18px; }
-  .btp-meta { justify-content: flex-start; }
+  .btp-meta { justify-content: flex-start; order: 1; }
 
   /* The table turns into stacked rows: title on top, date and reading time below. */
   .btp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

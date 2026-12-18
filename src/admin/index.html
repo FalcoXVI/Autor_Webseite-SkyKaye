@@ -166,6 +166,7 @@ var CMS_CONFIG = {
                 { name: "id", label: "Link-Kennung", widget: "stable-id", hint: "Wird automatisch vergeben und ändert sich nie — so funktionieren geteilte Links auch dann noch, wenn du Titel oder Datum später änderst." },
                 dateField("Einträge"),
                 { name: "title", label: "Titel", widget: "string", hint: "Erscheint auf der Startseite, in der Übersicht und als Überschrift der Seite." },
+                { name: "description", label: "Kurzbeschreibung", widget: "text", required: false, hint: "Optional, ein bis zwei Sätze. Steht unter dem Titel — auf der Startseite, in der Übersicht und auf der Artikelseite — und wird beim Teilen als Vorschautext verwendet. Leer lassen, wenn du keine willst." },
                 { name: "reading_time", label: "Reading Time (Minuten)", widget: "number", value_type: "int", min: 1, hint: "Nur die Zahl, z. B. 5 — auf der Seite steht dann „Reading Time 5 minutes“." },
                 BODY_FIELD
               ]

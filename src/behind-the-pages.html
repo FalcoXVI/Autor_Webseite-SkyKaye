@@ -11,6 +11,7 @@
 <meta property="og:image" content="assets/img/sky-kaye-logo.jpeg">
 <link rel="stylesheet" href="assets/css/industry.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/instagram.css">
 <link rel="stylesheet" href="assets/css/rich-text.css">
 <link rel="stylesheet" href="assets/css/behind-the-pages.css">
 <style>
@@ -41,6 +42,7 @@ a:hover { color: var(--color-accent-800); }
     <a class="x1" href="index.html#stories" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">My stories</a>
     <a class="x2" href="the-last-druid.html" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">The Last Druid</a>
     <a class="x3" href="index.html" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">Home</a>
+    <a class="nav-instagram" href="https://www.instagram.com/writtenbyskyk" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
   </nav>
 </header>
 
@@ -115,7 +117,8 @@ a:hover { color: var(--color-accent-800); }
   function render(entries) {
     document.getElementById('btp-rows').innerHTML = entries.map(function (e) {
       return '<tr>' +
-        '<td><a class="btp-table-title" href="' + esc(SkyArticles.urlOf(e)) + '">' + esc(e.title) + '</a></td>' +
+        '<td><a class="btp-table-title" href="' + esc(SkyArticles.urlOf(e)) + '">' + esc(e.title) + '</a>' +
+        (e.description ? '<p class="btp-table-desc">' + esc(e.description) + '</p>' : '') + '</td>' +
         '<td class="btp-col-date"><span class="btp-date">' + esc(SkyFeed.formatDate(e.date)) + '</span></td>' +
         '<td class="btp-col-time"><span class="btp-mobile-label">Reading Time </span>' + SkyArticles.minutesLabel(e.readingTime) + '</td>' +
         '</tr>';

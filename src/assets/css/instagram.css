@@ -1,0 +1,45 @@
+/* Instagram links: the icon in the fixed site header (every page), the handle
+   under the hero buttons and the "Between updates" invitation on the homepage.
+   Classes instead of inline styles so the :hover and :focus-visible states work. */
+
+/* — site header icon — */
+.nav-instagram {
+  display: inline-flex; align-items: center;
+  color: color-mix(in srgb, #f2f2f3 78%, transparent); text-decoration: none;
+  transition: color 160ms ease;
+}
+.nav-instagram:hover, .nav-instagram:focus-visible { color: var(--color-accent-300); }
+.nav-instagram svg { display: block; }
+
+/* — hero handle — */
+.hero-instagram {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: -10px;
+  font-family: var(--font-heading); font-weight: 600; font-size: 15px; letter-spacing: 0.08em;
+  color: color-mix(in srgb, #f2f2f3 72%, transparent); text-decoration: none;
+  transition: color 160ms ease;
+}
+.hero-instagram:hover, .hero-instagram:focus-visible { color: var(--color-accent-300); }
+
+/* — "Between updates" invitation — */
+.ig-invite {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px 40px;
+  padding: 34px; background: color-mix(in srgb, var(--color-accent) 6%, transparent);
+}
+.ig-invite__text { display: flex; flex-direction: column; gap: 12px; flex: 1 1 380px; max-width: 60ch; }
+.ig-invite__kicker {
+  font-family: var(--font-heading); font-weight: 600; font-size: 11px; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--color-accent-700);
+}
+.ig-invite__title { margin: 0; font-size: clamp(26px, 2.8vw, 38px); line-height: 1; text-transform: uppercase; }
+.ig-invite__lede {
+  margin: 0; font-size: 16px; line-height: 1.75; text-wrap: pretty;
+  color: color-mix(in srgb, var(--color-text) 74%, transparent);
+}
+.ig-invite__button {
+  gap: 10px; padding: 14px 24px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .ig-invite { padding: 26px 20px; }
+  .ig-invite__text { flex-basis: 100%; }
+}

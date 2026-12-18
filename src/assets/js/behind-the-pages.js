@@ -1,9 +1,10 @@
 /**
  * Behind The Pages entries (behind-the-pages/articles.json): loading, stable
- * article URLs and the reading-time label shared by the homepage section, the
- * overview table and the article page.
+ * article URLs, the reading-time label and the compact list item shared by the
+ * homepage section, the overview table and the article page.
  *
- * Requires `SkyFeed` (content-feed.js). Exposes one global, `SkyArticles`.
+ * Requires `SkyFeed` (content-feed.js) and `SkyRichText` (rich-text.js).
+ * Exposes one global, `SkyArticles`.
  */
 (function () {
   var ARTICLE_PAGE = 'behind-the-pages-article.html';
@@ -23,8 +24,9 @@
   }
 
   /**
-   * Loads all entries that have a title, newest first.
-   * @returns {Promise<Array<{id: string, date: string, title: string, readingTime: number, body: string}>>}
+   * Loads all entries that have a title, newest first. `description` is optional
+   * and an empty string for entries written before the field existed.
+   * @returns {Promise<Array<{id: string, date: string, title: string, description: string, readingTime: number, body: string}>>}
    */
   function load() {
     return window.SkyFeed.load('behind-the-pages/articles.json', 'articles', function (a) { return String(a.title || '').trim(); })
@@ -34,6 +36,7 @@
             id: idOf(a),
             date: a.date,
             title: String(a.title).trim(),
+            description: String(a.description || '').trim(),
             readingTime: Math.max(1, Math.round(Number(a.reading_time) || 1)),
             body: a.body || ''
           };
@@ -68,5 +71,25 @@
   /** @returns {string} e.g. "5 minutes" / "1 minute" */
   function minutesLabel(n) { return n + (n === 1 ? ' minute' : ' minutes'); }
 
-  window.SkyArticles = { load: load, urlOf: urlOf, find: find, minutesLabel: minutesLabel };
+  /**
+   * Markup of one entry in a compact list (`<ol class="btp-list">`, styled in
+   * behind-the-pages.css): title, optional description, date and reading time.
+   * @param {Object} entry An entry as returned by `load`.
+   * @param {boolean} newest Highlight it as the newest entry.
+   * @returns {string} Safe HTML for an `<li>`.
+   */
+  function listItemHtml(entry, newest) {
+    var esc = window.SkyRichText.escape;
+    return '<li class="btp-item' + (newest ? ' btp-item--newest blueprint' : '') + '">' +
+      (newest ? '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>' : '') +
+      '<a class="btp-link" href="' + esc(urlOf(entry)) + '">' +
+      (newest ? '<span class="tag tag-accent btp-badge">Newest</span>' : '') +
+      '<span class="btp-title">' + esc(entry.title) + '</span>' +
+      '<span class="btp-meta"><span class="btp-date">' + esc(window.SkyFeed.formatDate(entry.date)) + '</span>' +
+      '<span>Reading Time ' + minutesLabel(entry.readingTime) + '</span></span>' +
+      (entry.description ? '<span class="btp-desc">' + esc(entry.description) + '</span>' : '') +
+      '</a></li>';
+  }
+
+  window.SkyArticles = { load: load, urlOf: urlOf, find: find, minutesLabel: minutesLabel, listItemHtml: listItemHtml };
 })();

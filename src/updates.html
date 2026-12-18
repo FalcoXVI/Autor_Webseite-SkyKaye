@@ -11,6 +11,7 @@
 <meta property="og:image" content="assets/img/sky-kaye-logo.jpeg">
 <link rel="stylesheet" href="assets/css/industry.css">
 <link rel="stylesheet" href="assets/css/responsive.css">
+<link rel="stylesheet" href="assets/css/instagram.css">
 <link rel="stylesheet" href="assets/css/rich-text.css">
 <style>
 html { scroll-behavior: smooth; }
@@ -40,6 +41,7 @@ a:hover { color: var(--color-accent-800); }
     <a class="x1" href="index.html#stories" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">My stories</a>
     <a class="x2" href="the-last-druid.html" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">The Last Druid</a>
     <a class="x3" href="index.html" style="color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none">Home</a>
+    <a class="nav-instagram" href="https://www.instagram.com/writtenbyskyk" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
   </nav>
 </header>
 
@@ -120,7 +122,7 @@ a:hover { color: var(--color-accent-800); }
     var feed = document.getElementById('feed');
     if (!feed) return;
     var top = posts[0];
-    var html = '<article class="blueprint" style="padding:34px;margin-bottom:44px;background:color-mix(in srgb, var(--color-accent) 6%, transparent)">' +
+    var html = '<article id="' + esc(SkyFeed.anchorOf(top)) + '" class="blueprint" style="scroll-margin-top:120px;padding:34px;margin-bottom:44px;background:color-mix(in srgb, var(--color-accent) 6%, transparent)">' +
       '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>' +
       '<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin-bottom:20px">' +
       '<span class="tag tag-accent" style="letter-spacing:0.16em;text-transform:uppercase">' + esc((top.tag || '').trim() || 'Latest update') + '</span>' +
@@ -131,7 +133,7 @@ a:hover { color: var(--color-accent-800); }
       '<div class="rich-text" style="font-size:17px;line-height:1.7">' + SkyRichText.render(top.body) + '</div></article>';
     for (var i = 1; i < posts.length; i++) {
       var p = posts[i];
-      html += '<article style="display:grid;grid-template-columns:130px minmax(0,1fr);gap:34px;padding:34px 0;border-top:1px solid var(--color-divider)">' +
+      html += '<article id="' + esc(SkyFeed.anchorOf(p)) + '" style="scroll-margin-top:120px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:34px;padding:34px 0;border-top:1px solid var(--color-divider)">' +
         '<div style="display:flex;flex-direction:column;gap:6px">' +
         '<span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--color-accent-700)">' + esc(SkyFeed.formatDate(p.date)) + '</span>' +
         '<span style="font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:color-mix(in srgb, var(--color-text) 60%, transparent)">Sky Kaye</span>' +
@@ -141,6 +143,9 @@ a:hover { color: var(--color-accent-800); }
         '</div></article>';
     }
     feed.innerHTML = html;
+    // The feed arrives after load, so the browser could not resolve #update-… itself.
+    var target = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (target) target.scrollIntoView();
   }
 })();
 </script>

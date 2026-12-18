@@ -36,9 +36,11 @@ src/
     css/responsive.css    Mobile-Anpassungen
     css/rich-text.css     Darstellung des formatierten Texts aus dem Editor
     css/behind-the-pages.css  Liste auf der Startseite, Übersichtstabelle
+    css/instagram.css     Instagram-Icon im Header, Handle im Hero, „Between updates"-Box
     js/content-feed.js    gemeinsam: JSON laden, nach Datum sortieren, Datum in Wiener Zeit
     js/rich-text.js       gemeinsam: erlaubte Formate + HTML aus dem Editor → sicheres HTML (DOMPurify)
-    js/behind-the-pages.js  Behind The Pages: Laden, feste URLs, Reading Time
+    js/behind-the-pages.js  Behind The Pages: Laden, feste URLs, Reading Time, Listeneintrag
+    js/share-link.js      Button „Share article" / „Copy link" auf der Artikelseite
     js/support.js         (aktuell ungenutzt — Rest eines Design-Tool-Exports, siehe unten)
     img/                  Logo & Cover
 ```
