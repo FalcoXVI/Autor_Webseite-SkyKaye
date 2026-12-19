@@ -43,3 +43,32 @@
   font-family: var(--font-body); font-size: 17px; line-height: 1.7; color: var(--color-text);
   background: var(--color-bg); border-radius: 0 0 5px 5px;
 }
+
+/* Buttons with icon and text, e.g. "Link einfügen". */
+.sky-toolbar__button.has-label { display: inline-flex; gap: 6px; padding: 0 10px; font-size: 14px; border-color: #cfcfd4; background: #fff; }
+.sky-toolbar__button.has-label:hover { background: #e7e7ea; }
+.sky-toolbar__button.has-label.is-active { background: #d6ebff; border-color: #94bce3; }
+
+/* "Link einfügen" form, opened below the toolbar (rich-text-link-dialog.js). */
+.sky-link-panel {
+  flex-basis: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 14px;
+  margin-top: 4px; padding: 12px; border: 1px solid #94bce3; border-radius: 5px; background: #eef6ff;
+}
+.sky-link-panel[hidden] { display: none; }
+.sky-link-panel__field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #2b2b2d; }
+.sky-link-panel__input {
+  height: 32px; padding: 0 8px; border: 1px solid #cfcfd4; border-radius: 4px; background: #fff;
+  font: 14px system-ui, sans-serif; color: #2b2b2d;
+}
+.sky-link-panel__input:focus { outline: 2px solid #597ea3; outline-offset: 0; border-color: #597ea3; }
+.sky-link-panel__error { grid-column: 1 / -1; margin: 0; font-size: 13px; color: #b3261e; }
+.sky-link-panel__error[hidden] { display: none; }
+.sky-link-panel__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.sky-link-panel__button {
+  height: 30px; padding: 0 12px; border: 1px solid #cfcfd4; border-radius: 4px; background: #fff;
+  font: 600 13px system-ui, sans-serif; color: #2b2b2d; cursor: pointer;
+}
+.sky-link-panel__button:hover { background: #e7e7ea; }
+.sky-link-panel__button.is-primary { background: #416180; border-color: #416180; color: #fff; }
+.sky-link-panel__button.is-primary:hover { background: #2c455d; }
+.sky-link-panel__button[hidden] { display: none; }

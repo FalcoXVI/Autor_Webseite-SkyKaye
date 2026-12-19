@@ -35,7 +35,7 @@ der Maus über einen Knopf, erscheint ein kurzer Hinweis, was er macht.
 | Größe | Klein, Normal, Groß, Sehr groß |
 | Farbe | Standard, Blau, Dunkelblau, Grau, Rot |
 | Schriftart | Barlow (Standard der Website), Barlow Condensed, Tinos (sieht aus wie Times New Roman) |
-| Kette | Link setzen oder ändern — Adresse eintippen, z. B. `https://…`; durchgestrichene Kette entfernt ihn |
+| Link einfügen (Strg+K) | Text markieren (z. B. „click here“), Button drücken, Adresse eintippen (`https://…`, `instagram.com/…` oder eine E-Mail-Adresse), Übernehmen. Ohne Markierung gibst du den Text im Formular selbst ein. Steht der Cursor in einem Link, lässt er sich dort ändern oder entfernen; die durchgestrichene Kette entfernt ihn ebenfalls |
 | **H** groß / **H** klein | zwei Überschriftsgrößen |
 | Zitat, Trennlinie | eingerücktes, kursives Zitat; Trennlinie mit Raute (Szenenwechsel) |
 | Aufzählung, Nummerierung | Listen mit Punkten oder Zahlen |

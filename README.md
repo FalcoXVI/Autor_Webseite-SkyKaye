@@ -23,6 +23,7 @@ src/
     rich-text-widget.js   Widget „rich-text": WYSIWYG-Editor (TipTap) für den Text, speichert HTML
     rich-text-extensions.js  TipTap-Erweiterungen: Größe, Farbe, Schriftart, Unterstreichungsarten, Einzug, Ausrichtung
     rich-text-toolbar.js  Formatierungsleiste des Editors
+    rich-text-link-dialog.js  Formular „Link einfügen“ (Text + Adresse, nur http/https/mailto)
     rich-text-paste.js    Aufräumen beim Einfügen aus Word (Listen)
     rich-text-widget.css  Aussehen von Leiste und Textfeld
     README.md             Anleitung: Inhalte pflegen

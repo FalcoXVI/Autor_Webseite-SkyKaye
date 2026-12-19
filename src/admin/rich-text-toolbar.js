@@ -4,6 +4,7 @@
  * font and underline style come from SkyRichText.formats, so the toolbar can only
  * offer what the website knows how to render.
  */
+import { createLinkPanel } from './rich-text-link-dialog.js';
 
 const SVG = body => `<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">${body}</svg>`;
 
@@ -26,30 +27,14 @@ const ICONS = {
 };
 
 /**
- * Asks for a link address and applies it to the selection (or inserts it as text).
- * An empty answer removes the link.
- * @param {import('@tiptap/core').Editor} editor
- */
-function editLink(editor) {
-  const current = editor.getAttributes('link').href || '';
-  const href = window.prompt('Link-Adresse, z. B. https://example.com', current || 'https://');
-  if (href === null) return;
-  const chain = editor.chain().focus().extendMarkRange('link');
-  if (!href.trim() || href.trim() === 'https://') { chain.unsetLink().run(); return; }
-  if (editor.state.selection.empty && !current) {
-    chain.insertContent({ type: 'text', text: href.trim(), marks: [{ type: 'link', attrs: { href: href.trim() } }] }).run();
-  } else {
-    chain.setLink({ href: href.trim() }).run();
-  }
-}
-
-/**
- * Toolbar definition. Buttons: `run` and optional `active`; menus: `options`,
- * `run(value)` and `current()` returning the selected option value ('' = default).
+ * Toolbar definition. Buttons: `run` and optional `active`, shown as `icon`,
+ * `text` or both; menus: `options`, `run(value)` and `current()` returning the
+ * selected option value ('' = default).
  * @param {import('@tiptap/core').Editor} editor
  * @param {Object} formats SkyRichText.formats
+ * @param {function(): void} openLinkPanel Opens the "Link einfügen" form.
  */
-function toolbarGroups(editor, formats) {
+function toolbarGroups(editor, formats, openLinkPanel) {
   const chain = () => editor.chain().focus();
   const inList = () => editor.isActive('listItem');
   const presetMenu = (format, markName, command) => ({
@@ -86,7 +71,7 @@ function toolbarGroups(editor, formats) {
       presetMenu(formats.fontFamily, 'fontFamily', 'setFontFamily')
     ],
     [
-      { icon: ICONS.link, title: 'Link einfügen oder ändern', run: () => editLink(editor), active: () => editor.isActive('link') },
+      { icon: ICONS.link, text: 'Link einfügen', className: 'has-label', title: 'Link einfügen oder ändern — erst Text markieren (Strg+K)', run: openLinkPanel, active: () => editor.isActive('link') },
       { icon: ICONS.unlink, title: 'Link entfernen', run: () => chain().extendMarkRange('link').unsetLink().run() }
     ],
     [
@@ -129,7 +114,8 @@ function button(def) {
   el.className = 'sky-toolbar__button ' + (def.className || '');
   el.title = def.title;
   el.setAttribute('aria-label', def.title);
-  if (def.icon) el.innerHTML = def.icon; else el.textContent = def.text;
+  if (def.icon) el.innerHTML = def.icon;
+  if (def.text) el.append(document.createTextNode(def.text));
   // Keep the text selection in the editor while clicking.
   el.addEventListener('mousedown', e => e.preventDefault());
   el.addEventListener('click', () => def.run());
@@ -176,8 +162,9 @@ export function createToolbar(editor, formats) {
   root.setAttribute('role', 'toolbar');
   root.setAttribute('aria-label', 'Formatierung');
 
+  const linkPanel = createLinkPanel(editor);
   const controls = [];
-  toolbarGroups(editor, formats).forEach(group => {
+  toolbarGroups(editor, formats, linkPanel.open).forEach(group => {
     const groupEl = document.createElement('div');
     groupEl.className = 'sky-toolbar__group';
     group.forEach(def => {
@@ -186,6 +173,11 @@ export function createToolbar(editor, formats) {
       groupEl.append(control.el);
     });
     root.append(groupEl);
+  });
+  root.append(linkPanel.el);
+  // Ctrl+K is the usual shortcut for links in Word and Google Docs.
+  editor.view.dom.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); linkPanel.open(); }
   });
 
   const update = () => controls.forEach(c => c.update());

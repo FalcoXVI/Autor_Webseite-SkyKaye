@@ -38,9 +38,15 @@ a:hover { color: var(--color-accent-800); }
 .x13:hover{color:var(--color-accent-300) !important}
 .x15:hover{color:var(--color-accent-300) !important}
 .x16:hover{color:var(--color-accent-300) !important}
-.x17:hover{color:var(--color-accent-300) !important;border-color:var(--color-accent-300) !important}
-/* .btn sets display, which would otherwise override the hidden attribute. */
-[data-latest][hidden] { display: none !important; }
+.x17:hover{background:color-mix(in srgb, #f2f2f3 10%, transparent) !important}
+.peek-link{transition:background 200ms ease, border-color 200ms ease}
+.peek-link:hover,.peek-link:focus-visible{background:color-mix(in srgb, var(--color-accent) 9%, var(--color-bg)) !important;border-color:var(--color-accent-500) !important}
+.peek-link:hover .peek-row,.peek-link:focus-visible .peek-row{opacity:1 !important}
+.peek-arrow{margin-left:auto;font-family:var(--font-heading);font-weight:600;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-accent-700);transition:transform 200ms ease}
+.peek-link:hover .peek-arrow,.peek-link:focus-visible .peek-arrow{transform:translateX(4px)}
+.peek-row > *{flex-shrink:0}
+.peek-row > [data-peek="teaser"]{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width: 720px){.peek-author{display:none}}
 [data-reveal].pre { opacity: 0; transform: translateY(18px); }
 [data-reveal].in { opacity: 1; transform: none; transition: opacity 700ms cubic-bezier(.2,.7,.3,1), transform 700ms cubic-bezier(.2,.7,.3,1); }
 </style>
@@ -173,8 +179,10 @@ a:hover { color: var(--color-accent-800); }
       <p style="margin:0;font-size:clamp(20px,2vw,27px);line-height:1.4;letter-spacing:0.01em">The war is over. The druids lost.</p>
       <p style="margin:0;font-size:15px;line-height:1.8;color:color-mix(in srgb, #f2f2f3 72%, transparent);max-width:58ch;text-wrap:pretty">Two months after vampires seized control of Sekari, Zane Voss is believed to be one of the last of his kind. Haunted by everything the war took from him, he wants little more than to survive the world it left behind.</p>
       <p style="margin:0;font-size:15px;line-height:1.8;color:color-mix(in srgb, #f2f2f3 72%, transparent);max-width:58ch;text-wrap:pretty">But when the past refuses to stay buried, Zane is pulled into a fight that will force him to decide how much he's willing to lose for a world that has already taken almost everything.</p>
-      <a class="btn btn-primary x10" href="the-last-druid.html" style="align-self:flex-start;padding:15px 28px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-accent-900);background:var(--color-accent-300);border-color:var(--color-accent-300)">Discover The Last Druid &rarr;</a>
-      <a class="x17" href="reading-sample.html" style="align-self:flex-start;margin-top:-8px;font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:color-mix(in srgb, #f2f2f3 78%, transparent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, #f2f2f3 34%, transparent);padding-bottom:4px">Read Chapter One &rarr;</a>
+      <div style="align-self:flex-start;display:flex;flex-direction:column;gap:12px">
+        <a class="btn btn-primary x10" href="the-last-druid.html" style="padding:15px 28px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-accent-900);background:var(--color-accent-300);border-color:var(--color-accent-300)">Discover The Last Druid &rarr;</a>
+        <a class="btn x17" href="reading-sample.html" style="padding:15px 28px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-bg);border-color:color-mix(in srgb, #f2f2f3 34%, transparent)">Read Chapter One &rarr;</a>
+      </div>
     </div>
     <figure data-reveal style="margin:0">
       <div class="blueprint" style="position:relative;padding:14px;border-color:color-mix(in srgb, #f2f2f3 28%, transparent)">
@@ -226,13 +234,14 @@ a:hover { color: var(--color-accent-800); }
       <h2 style="margin:0;font-size:clamp(34px,4.4vw,64px);line-height:0.95;text-transform:uppercase">Updates</h2>
     </div>
     <div data-reveal style="position:relative;padding-bottom:52px">
-      <div style="position:absolute;left:16px;right:16px;bottom:0;height:96px;border:1px solid var(--color-divider);border-top:none;background:var(--color-bg);overflow:hidden;display:flex;align-items:flex-end">
-        <div style="width:100%;padding:0 22px 14px;display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;opacity:0.55">
-          <span style="font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:0.12em;text-transform:uppercase">Sky Kaye</span>
+      <a data-peek="link" class="peek-link" href="updates.html" aria-label="Read all updates" style="position:absolute;left:16px;right:16px;bottom:0;height:96px;border:1px solid var(--color-divider);border-top:none;background:var(--color-bg);overflow:hidden;display:flex;align-items:flex-end;color:inherit;text-decoration:none">
+        <div class="peek-row" style="width:100%;padding:0 22px 14px;display:flex;gap:14px;align-items:baseline;opacity:0.55">
+          <span class="peek-author" style="font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:0.12em;text-transform:uppercase">Sky Kaye</span>
           <span data-peek="date" style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:color-mix(in srgb, var(--color-text) 55%, transparent)"></span>
           <span data-peek="teaser" style="font-size:13px;color:color-mix(in srgb, var(--color-text) 60%, transparent)">More updates soon</span>
+          <span class="peek-arrow" aria-hidden="true">Read &rarr;</span>
         </div>
-      </div>
+      </a>
       <article class="blueprint" style="position:relative;background:var(--color-bg);padding:34px 34px 30px">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin-bottom:20px">
@@ -244,10 +253,7 @@ a:hover { color: var(--color-accent-800); }
         <div data-latest="body" class="rich-text" style="font-size:17px;line-height:1.7"><p>The first update will land here soon — check back shortly.</p></div>
       </article>
     </div>
-    <div data-reveal style="display:flex;flex-wrap:wrap;gap:14px;margin-top:26px">
-      <a data-latest="previous" class="btn btn-ghost" href="updates.html" hidden style="padding:14px 24px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase">&darr; Previous update</a>
-      <a class="btn btn-secondary" href="updates.html" style="padding:14px 24px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase">See all updates &rarr;</a>
-    </div>
+    <a data-reveal class="btn btn-secondary" href="updates.html" style="margin-top:26px;padding:14px 24px;font-size:12px;letter-spacing:0.16em;text-transform:uppercase">See all updates &rarr;</a>
   </div>
 </section>
 
@@ -389,10 +395,10 @@ a:hover { color: var(--color-accent-800); }
     if (peek) {
       set('[data-peek="date"]', SkyFeed.formatDate(peek.date));
       set('[data-peek="teaser"]', (peek.title || SkyRichText.firstLine(peek.body)).slice(0, 74));
-      var previousEl = document.querySelector('[data-latest="previous"]');
-      if (previousEl) {
-        previousEl.href = 'updates.html#' + SkyFeed.anchorOf(peek);
-        previousEl.hidden = false;
+      var peekLink = document.querySelector('[data-peek="link"]');
+      if (peekLink) {
+        peekLink.href = 'updates.html#' + SkyFeed.anchorOf(peek);
+        peekLink.setAttribute('aria-label', 'Previous update: ' + (peek.title || SkyFeed.formatDate(peek.date)));
       }
     }
   }
